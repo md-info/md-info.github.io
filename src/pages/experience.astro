@@ -1,11 +1,11 @@
 ---
 import Layout from '../layouts/Layout.astro';
 const files = [
-  { number: '01', title: 'Education', subtitle: 'Academic studies & insurance preparation', text: 'RIBO Level 1 exam completed; B.Sc. in Computing & Information Systems in progress at Athabasca University.', href: '/experience/education/', tag: 'ACADEMIC RECORD' },
-  { number: '02', title: 'Work', subtitle: 'Client service & relationship management', text: 'Three years as a Concierge at VIVA Retirement Communities, supporting residents, families, and visitors.', href: '/experience/work/', tag: 'PROFESSIONAL RECORD' },
-  { number: '03', title: 'Projects', subtitle: 'Selected research & practical work', text: 'Selected projects in property research, digital course development, and business development.', href: '/projects/', tag: 'SELECTED PROJECTS' },
+  { number: '01', title: 'Education', text: 'RIBO Level 1 exam completed; B.Sc. in Computing & Information Systems in progress at Athabasca University.', href: '/experience/education/', tag: 'ACADEMIC RECORD' },
+  { number: '02', title: 'Work', text: 'Three years as a Concierge at VIVA Retirement Communities, supporting residents, families, and visitors.', href: '/experience/work/', tag: 'PROFESSIONAL RECORD' },
+  { number: '03', title: 'Projects', text: 'Selected projects in digital course development and business development.', href: '/projects/', tag: 'SELECTED PROJECTS' },
 ];
 ---
 <Layout title="Experience — Michel Deosaran">
-  <div class="dossier-content"><p class="eyebrow">03 / EXPERIENCE RECORD</p><h1>Listening. Learning.<br /><em>Following through.</em></h1><p class="lead">Academic foundations. Client service. Personal lines insurance preparation.</p><div class="experience-files">{files.map(file => <a class="experience-file" href={file.href}><div class="experience-number">{file.number}</div><span class="eyebrow">{file.tag}</span><h2>{file.title}</h2><h3>{file.subtitle}</h3><p>{file.text}</p><span class="file-action">OPEN RECORD <b>↗</b></span></a>)}</div></div>
+  <div class="dossier-content"><p class="eyebrow">03 / EXPERIENCE RECORD</p><h1>Listening. Learning.<br /><em>Following through.</em></h1><p class="lead">Academic foundations. Client service. Personal lines insurance preparation.</p><div class="experience-files">{files.map(file => <a class="experience-file" href={file.href}><div class="experience-number">{file.number}</div><span class="eyebrow">{file.tag}</span><h2>{file.title}</h2><p>{file.text}</p><span class="file-action">OPEN RECORD <b>↗</b></span></a>)}</div></div>
 </Layout>
