@@ -1,37 +1,21 @@
 ---
 import Layout from '../../layouts/Layout.astro';
-const roles = [
- { title:'Software Developer', arrangement:'Permanent Full-time', dates:'Aug 2026 – Present', location:'Keswick, Ontario, Canada', division:'ZM Intelligence', description:'Researching property and development information for a real estate intelligence platform. My work involves checking source material, keeping facts connected to their context, and organizing information for clear research synthesis. The platform is in development.', skills:['Property Research','Source Review','GIS','Research Synthesis','Attention to Detail'], link:null },
- { title:'Business Development Representative', arrangement:'On-Call', dates:'Jul 2026 – Present', location:'', division:'ZM Business Services', description:'Customer success and relationship management, alongside ideal customer profile analysis and research.', skills:['Business Development','Customer Success','Relationship Management','Customer Research'], link:{label:'ZM Business Services',url:'https://zionmichaelrevenue.github.io'} },
- { title:'Digital Product Manager', arrangement:'Permanent Part-time', dates:'Aug 2026 – Present', location:'', division:'ZM Digital Products', description:'Stakeholder management, project management, and contract procurement for digital product work.', skills:['Monetization','Stakeholder Management','Project Management','Contract Procurement'], link:{label:'ZM Digital Products',url:'https://zmpublications.medium.com'} },
-];
 ---
-<Layout title="Work Experience — Michel Deosaran" description="Michel Deosaran's roles at Zeon Michael Group and previous client services experience at VIVA Retirement Communities.">
+<Layout title="Work Experience — Michel Deosaran" description="Michel Deosaran's Concierge experience at VIVA Retirement Communities.">
  <div class="dossier-content">
-  <p class="eyebrow">03 / PROFESSIONAL RECORD</p><h1>Service. Insight.<br /><em>People.</em></h1>
-  <p class="lead">Client support, relationship management, and careful property research.</p>
-  <section aria-labelledby="zeon-heading">
-   <h2 id="zeon-heading" class="text-3xl mb-4">Zeon Michael Group</h2>
-   <p class="body-copy mb-6">My current work at Zeon Michael Group spans customer success, relationship management, business development, and property research. These roles call for clear communication, thoughtful follow-through, and attention to detail.</p>
-   <a class="enter-button mb-8" href="https://www.linkedin.com/company/142910079/" target="_blank" rel="noopener noreferrer">COMPANY PROFILE ↗</a>
-   <div class="space-y-6">{roles.map((role,index)=><article class="card p-6 sm:p-8 animate-slide-in-left" style={`--index:${index}`}>
-    <p class="eyebrow mb-3">{role.division} / {role.dates}</p><h3 class="text-2xl text-accent mb-2">{role.title}</h3>
-    <p class="text-accent mb-5">{role.arrangement}{role.location && ` · ${role.location}`}</p>
-    <p class="body-copy">{role.description}</p>
-    <div class="skill-tags" aria-label="Skills">{role.skills.map(skill=><span>{skill}</span>)}</div>
-    {role.link && <a class="enter-button" href={role.link.url} target="_blank" rel="noopener noreferrer">{role.link.label} ↗</a>}
-   </article>)}</div>
-  </section>
-  <section aria-labelledby="previous-heading" class="mt-12">
-   <h2 id="previous-heading" class="text-3xl mb-6">Previous experience</h2>
-   <article class="card p-6 sm:p-8">
-    <p class="eyebrow mb-3">VIVA RETIREMENT COMMUNITIES / AUG 2020 – AUG 2023</p>
-    <h3 class="text-2xl text-accent mb-2">Client Services Representative</h3>
-    <p class="text-accent mb-5">Permanent Full-time</p>
-    <div class="skill-tags" aria-label="Skills"><span>Professional Communication</span></div>
-    <a class="enter-button" href="https://vivalife.ca/" target="_blank" rel="noopener noreferrer">VIVA RETIREMENT COMMUNITIES ↗</a>
-   </article>
-  </section>
+  <p class="eyebrow">03 / PROFESSIONAL EXPERIENCE</p>
+  <h1>Work experience</h1>
+  <p class="lead">Client service at VIVA Retirement Communities.</p>
+  <article class="card p-6 sm:p-8">
+   <p class="eyebrow mb-3">VIVA RETIREMENT COMMUNITIES / AUG 2020 – AUG 2023</p>
+   <h2 class="text-3xl text-accent mb-2">Concierge</h2>
+   <p class="text-accent mb-5">Permanent Full-time</p>
+   <p class="body-copy">Welcomed residents, families, and visitors as a first point of contact, responding to questions and requests in person and by phone. Shared information about community services and events; coordinated tours, transportation, appointments, and reservations; and documented requests, communicated updates, and followed through or referred concerns to the appropriate manager. Responded to urgent requests with a calm, compassionate approach.</p>
+   <div class="skill-tags" aria-label="Skills">
+    <span>Customer Service</span><span>Professional Communication</span><span>Organization</span><span>Record Keeping</span><span>Follow-through</span>
+   </div>
+   <a class="enter-button" href="https://vivalife.ca/" target="_blank" rel="noopener noreferrer">VIVA RETIREMENT COMMUNITIES ↗</a>
+  </article>
   <a class="record-back" href="/experience/">← EXPERIENCE ARCHIVE</a>
  </div>
 </Layout>

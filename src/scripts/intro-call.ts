@@ -90,7 +90,7 @@ const threads:Record<string,Thread> = {
     ]
   },
   "work": {
-    "line": "Before this career move, I spent more than three years in client services at VIVA Retirement Communities. My current work also involves customer success, relationship management, and business development.",
+    "line": "I spent more than three years in client services at VIVA Retirement Communities. My project work has also included advising private tutors on digital course development and business development.",
     "action": "Read about my experience.",
     "href": "/experience/work/",
     "farewell": "Clear communication, patience, and reliable follow-through have been important across my client-facing work.",
@@ -138,7 +138,7 @@ const threads:Record<string,Thread> = {
     ]
   },
   "resume": {
-    "line": "I have completed the RIBO Level 1 exam and am pursuing an entry-level personal lines opportunity. I bring more than three years of client services at VIVA, current customer success and relationship management work, property research experience, and a B.Sc. in progress at Athabasca University.",
+    "line": "I have completed the RIBO Level 1 exam and am pursuing an entry-level personal lines opportunity. I bring more than three years of client services at VIVA, project work in digital course development and business development, and a B.Sc. in progress at Athabasca University.",
     "action": "Read the experience record.",
     "href": "/experience/",
     "farewell": "My work history, education, and current career focus are all here. For professional opportunities, reach me through Connect.",
