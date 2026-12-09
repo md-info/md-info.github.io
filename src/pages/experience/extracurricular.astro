@@ -1,49 +1,24 @@
 ---
 import Layout from '../../layouts/Layout.astro';
-const contributions = [
- { title:'CUDA sample build regression review', project:'NVIDIA / cuda-samples #457', result:'Identified a default-build failure when no host compiler was selected. Tested a conditional fix that preserved both default and explicit compiler configurations.', evidence:'Validation covered one sample’s compilation, with a published reproducer, patch, notebook, and raw logs.', review:'https://github.com/NVIDIA/cuda-samples/pull/457#pullrequestreview-5384507784', artifacts:'https://github.com/md-info/cuda-kernel-validation/tree/87df1d431f344b380162b17d153ba1e269f5daed/samples457' },
- { title:'Autograd regression investigation', project:'NVIDIA / Apex #2012', result:'Reviewed an inference-memory-leak proposal and identified a training-backward regression in its tensor-saving callbacks. The probe passed all 64 base cases; all 64 proposed-change cases lacked the required saved tensors.', evidence:'Tested exact callbacks on CPU and T4 and published the reproducer and raw evidence. The original inference leak was outside the verified result.', review:'https://github.com/NVIDIA/apex/pull/2012#pullrequestreview-5374739241', artifacts:'https://github.com/md-info/cuda-kernel-validation/tree/main/apex2012' },
-];
 ---
-<Layout title="Open Source & GitHub — Michel Deosaran" description="Michel Deosaran's open-source goals, GPU engineering investigations, code reviews, and GitHub contributions.">
+<Layout title="Communication & Community — Michel Deosaran" description="Bilingual communication, community involvement, and continued learning supporting a client-focused career.">
  <div class="dossier-content">
-  <p class="eyebrow">03 / COMMUNITY RECORD</p><h1>Building in <em>the open.</em></h1>
-  <p class="lead">Learning GPU programming and contributing through tested reviews, issue investigation, and collaboration with maintainers.</p>
-  <section aria-labelledby="activity-heading" class="card p-6 sm:p-8 mb-10">
-   <p class="eyebrow mb-3">MD-INFO / CONTRIBUTION SIGNAL</p><h2 id="activity-heading" class="text-3xl mb-5">GitHub activity</h2>
-   <a href="https://github.com/md-info" target="_blank" rel="noopener noreferrer" aria-label="View md-info's GitHub contributions"><img id="github-contributions" src="https://ghchart.rshah.org/86edf3/md-info" alt="GitHub contribution calendar for md-info" width="722" height="112" loading="lazy" style="width:100%;height:auto;min-height:90px;background:#111923;padding:12px" /></a>
-   <p id="chart-fallback" class="body-copy mt-4" hidden>The contribution graphic is unavailable. View the activity directly on GitHub.</p>
-   <p class="text-accent text-sm mt-4">Contribution calendar provided by <a href="https://github.com/2016rshah/githubchart-api" target="_blank" rel="noopener noreferrer">GitHub Chart API</a>.</p>
-   <a class="enter-button mt-5" href="https://github.com/md-info" target="_blank" rel="noopener noreferrer">GITHUB PROFILE ↗</a>
-  </section>
-  <section aria-labelledby="goals-heading" class="mb-12">
-   <h2 id="goals-heading" class="text-3xl mb-5">Goals &amp; approach</h2>
+  <p class="eyebrow">03 / COMMUNICATION &amp; COMMUNITY</p><h1>Listen closely.<br /><em>Keep learning.</em></h1>
+  <p class="lead">Communication, curiosity, and community are part of how I approach client service.</p>
+  <div class="project-grid">
+   <article class="card"><p class="eyebrow">01 / LANGUAGES</p><h2>Connect clearly.</h2><p>English and French — native or bilingual proficiency. Japanese — limited working proficiency.</p></article>
+   <article class="card"><p class="eyebrow">02 / ATHABASCA UNIVERSITY</p><h2>Stay engaged.</h2><p>Member of Athabasca Philomatheans; listed on the 2025–2026 Honor Roll.</p></article>
+   <article class="card"><p class="eyebrow">03 / HUMBER POLYTECHNIC</p><h2>Support research.</h2><p>Member of the Research Fundraising Committee during my studies at Humber Polytechnic.</p></article>
+  </div>
+  <section aria-labelledby="service-heading" class="card p-6 sm:p-8 mt-10">
+   <p class="eyebrow mb-3">CLIENT SERVICE APPROACH</p><h2 id="service-heading" class="text-3xl mb-5">Make the conversation useful.</h2>
    <ul class="body-copy list-disc pl-6 space-y-3">
-    <li>Develop practical skills in GPU kernel programming, CUDA, and performance validation.</li>
-    <li>Prioritize substantive reviews of existing code and reproducible investigations of users’ issues.</li>
-    <li>Submit tested pull requests, respond to maintainer feedback, and follow contributions through toward merge.</li>
-    <li>Publish reproducers, raw logs, and clear findings so others can check the evidence.</li>
-    <li>Reflect on the work through regular technical writeups and continued learning.</li>
+    <li>Listen carefully and ask clarifying questions.</li>
+    <li>Explain information in straightforward language.</li>
+    <li>Be clear about what I know and what I need to confirm.</li>
+    <li>Follow through and keep the client informed.</li>
    </ul>
-  </section>
-  <section aria-labelledby="achievements-heading">
-   <h2 id="achievements-heading" class="text-3xl mb-6">Selected contributions</h2>
-   <div class="space-y-6">{contributions.map((item,index)=><article class="card p-6 sm:p-8 animate-slide-in-left" style={`--index:${index}`}>
-    <p class="eyebrow mb-3">{item.project} / REVIEW PUBLISHED</p><h3 class="text-2xl text-accent mb-4">{item.title}</h3>
-    <p class="body-copy mb-4">{item.result}</p><p class="body-copy mb-5">{item.evidence}</p>
-    <div class="project-links"><a class="enter-button" href={item.review} target="_blank" rel="noopener noreferrer">READ REVIEW ↗</a><a class="enter-button" href={item.artifacts} target="_blank" rel="noopener noreferrer">REPRODUCER &amp; EVIDENCE ↗</a></div>
-   </article>)}</div>
   </section>
   <a class="record-back" href="/experience/">← EXPERIENCE ARCHIVE</a>
  </div>
- <script>
-document.addEventListener("astro:page-load",()=>{
-
-  const chart=document.querySelector<HTMLImageElement>('#github-contributions'); if(!chart)return;
-  function fallback() { chart.hidden=true; document.querySelector<HTMLElement>('#chart-fallback')!.hidden=false; }
-  chart.addEventListener('error',fallback); if(chart.complete && chart.naturalWidth===0) fallback();
- 
-});
-</script>
 </Layout>
-

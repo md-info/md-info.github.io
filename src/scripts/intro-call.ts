@@ -35,70 +35,70 @@ const replyButtons = [...choices.querySelectorAll<HTMLButtonElement>('button[dat
 type Thread = { line:string; action:string; href:string; farewell:string; options:{key:string;text:string}[] };
 const threads:Record<string,Thread> = {
   "root": {
-    "line": "I'm Michel. Toronto looks good from here, right? Give a city a little darkness and suddenly even the concrete has personality. Anyway—glad you picked up. What's on your mind?",
+    "line": "I'm Michel Deosaran, an entry-level personal lines insurance broker candidate. I bring more than three years of client services experience, an interest in property risk, and a completed RIBO Level 1 exam.",
     "action": "All right. Let me look around.",
     "href": "/profile/",
-    "farewell": "Make yourself at home. If something catches your eye, follow it. I'll be around.",
+    "farewell": "Thanks for stopping by. You can explore my background, experience, and the kind of work I'm pursuing.",
     "options": [
       {
         "key": "banter",
-        "text": "You always call strangers like this?"
+        "text": "What interests you about personal lines?"
       },
       {
         "key": "work",
-        "text": "So, what's keeping you up?"
+        "text": "Tell me about your client service experience."
       },
-      {"key":"radio","text":"What's on your radio tonight?"}
+      {"key":"radio","text":"How does property research connect?"}
     ]
   },
   "radio": {
-    "line":"Hang on. This view needs the right track. Check this out.",
+    "line":"Property questions often start with context: how a home is used, where it is, and what details still need to be checked.",
     "action":"Leave it playing. I'll look around.",
     "href":"/profile/",
-    "farewell":"You got it. Take the long way. The city's not going anywhere.",
-    "options":[{"key":"city","text":"Okay. That fits the view."},{"key":"root","text":"Good call. What else is here?"}]
+    "farewell":"My property research has taught me to check sources, keep context clear, and ask better questions.",
+    "options":[{"key":"city","text":"How does that research carry over?"},{"key":"root","text":"Good to know. What else is here?"}]
   },
   "banter": {
-    "line": "Only the ones wandering through my corner of the internet. A normal welcome page would've been easier, sure. But I like a little atmosphere. You remember a conversation. You forget another wall of text.",
+    "line": "I'm moving into personal lines because I enjoy helping people understand details and make informed decisions. The relationship and the quality of the conversation matter to me.",
     "action": "Fair enough. Show me around.",
     "href": "/profile/",
     "farewell": "Deal. Pick a thread and see where it goes. No guided tour required.",
     "options": [
       {
-        "key": "city",
-        "text": "I'll give you this—the view's pretty good."
+      "key": "city",
+      "text": "How does your property interest fit?"
       },
       {
-        "key": "resume",
-        "text": "All this atmosphere… got a résumé to go with it?"
+      "key": "resume",
+      "text": "What's your preparation for brokerage work?"
       }
     ]
   },
   "city": {
-    "line": "Right? I like Toronto with the volume turned down. Same city, different mood. Though I think the best part of technology is still the people using it. All the neon in the world can't make a frustrating system feel good.",
-    "action": "Let me see what you've built.",
-    "href": "/projects/",
-    "farewell": "Here's the work. Different problems, different tools. Hopefully something in there gives you an idea of your own.",
+    "line": "My real estate research has made me curious about how a property's location, use, and physical details shape the questions people need to ask. That's a natural connection to personal property coverage.",
+    "action": "Show me the property research.",
+    "href": "/research/",
+    "farewell": "I approach property information with curiosity and attention to detail. Insurance training and experienced brokers are essential to applying that knowledge responsibly.",
     "options": [
       {
         "key": "taste",
-        "text": "So when does a system actually feel good?"
+        "text": "What does good client service look like?"
       },
       {
         "key": "root",
-        "text": "Okay, back to you. What else is here?"
+        "text": "Okay, what else is here?"
       }
     ]
   },
   "work": {
-    "line": "Software. The usual trap: 'this should be a quick fix.' Lately it's property data at ZM Intelligence—getting records, maps, and databases to agree with each other. I like that moment when a messy problem finally starts making sense. Getting there can be… less elegant.",
-    "action": "Okay, show me the projects.",
-    "href": "/projects/",
-    "farewell": "Take a look. There's a local AI savings planner and a web intelligence pipeline. I'll let the details do the talking for a minute.",
+    "line": "Before this career move, I spent more than three years in client services at VIVA Retirement Communities. My current work also involves customer success, relationship management, and business development.",
+    "action": "Read about my experience.",
+    "href": "/experience/work/",
+    "farewell": "Clear communication, patience, and reliable follow-through have been important across my client-facing work.",
     "options": [
       {
         "key": "taste",
-        "text": "Be honest. Does everything really need AI now?"
+        "text": "What have you learned from client service?"
       },
       {
         "key": "resume",
@@ -107,14 +107,14 @@ const threads:Record<string,Thread> = {
     ]
   },
   "taste": {
-    "line": "My take? A tool earns its place when it makes someone's next step easier. AI can help. So can a decent search box. I'd rather have something useful that explains itself than something impressive that makes you guess.",
-    "action": "Let's open the notebook.",
-    "href": "/blog/",
-    "farewell": "It's in the journal. Folders, study notes, a few things worth keeping. Browse at your own pace.",
+    "line": "People need clear answers and space to ask questions. Good service means listening carefully, explaining options in plain language, and following through on what you promise.",
+    "action": "See my background.",
+    "href": "/profile/",
+    "farewell": "That service mindset is what I hope to bring to a personal lines brokerage team.",
     "options": [
       {
         "key": "evidence",
-        "text": "And when the impressive thing is confidently wrong?"
+        "text": "How do you handle details you need to verify?"
       },
       {
         "key": "root",
@@ -123,10 +123,10 @@ const threads:Record<string,Thread> = {
     ]
   },
   "evidence": {
-    "line": "That's when I want receipts. Where did this come from? What's a fact, and what's a guess? It's part of the ZM Intelligence work—keeping the source trail visible. A polished screen shouldn't get to bluff its way past a bad assumption.",
-    "action": "Show me that side of the work.",
+    "line": "My property research has trained me to check where information came from and distinguish what's confirmed from what still needs a closer look. In insurance, I know accuracy, product knowledge, and guidance from experienced brokers are essential.",
+    "action": "See the property research.",
     "href": "/research/",
-    "farewell": "Research is where I've put that approach. It's still taking shape, but the source should always be something you can follow.",
+    "farewell": "I want clients and colleagues to know what I have confirmed, what I still need to check, and when I will follow up.",
     "options": [
       {
         "key": "resume",
@@ -139,10 +139,10 @@ const threads:Record<string,Thread> = {
     ]
   },
   "resume": {
-    "line": "Sure—the short version. Computing & Information Systems at Athabasca. Software development, business development, and digital products at Zeon Michael Group. Before that, client services at VIVA. Different settings, same reminder: the person on the other end matters.",
-    "action": "Let me read the experience record.",
+    "line": "I have completed the RIBO Level 1 exam and am pursuing an entry-level personal lines opportunity. I bring more than three years of client services at VIVA, current customer success and relationship management work, property research experience, and a B.Sc. in progress at Athabasca University.",
+    "action": "Read the experience record.",
     "href": "/experience/",
-    "farewell": "Work, education, and community—all in there. And if you've got something interesting in mind, you'll find me under Connect.",
+    "farewell": "My work history, education, and current career focus are all here. For professional opportunities, reach me through Connect.",
     "options": [
       {
         "key": "work",

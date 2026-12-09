@@ -6,6 +6,7 @@ const education = [
  { institution:'York University', program:'Coursework, Mathematics', dates:'Sep 2021 – May 2022', details:['Calculus II','Calculus I'], skills:['Advanced Mathematics'], links:[] },
 ];
 const certifications = [
+ { title:'Level 1 – Entry-Level Broker Exam (RIBO)', issuer:'Insurance Institute of Canada', description:'Successfully completed the RIBO Level 1 exam with a score of 79%.', skills:['Personal Lines Insurance','Broker Licensing Preparation'], credentialId:'', link:null },
  { title:'Education in Quantitative Finance (Cert.)', issuer:'Udemy', description:'Completed Algorithmic Stock Trading and Equity Investing with Python, taught by Alexander Hagmann, on August 26, 2026.', skills:['Financial Modeling','Investment Analysis'], credentialId:'', link:{label:'Udemy profile',url:'https://www.udemy.com/user/mikey-deosaran/'} },
  { title:'Upper Intermediate (CEFR)', issuer:'The Japan Foundation, Toronto', description:'Japanese language studies.', skills:['英訳','Japanese Translation'], credentialId:'', link:{label:'Learning profile',url:'https://www.italki.com/user/33018287'} },
  { title:'Bilingual Studies (OSSD)', issuer:'Ontario Ministry of Education', description:'Bilingual studies with French translation skills.', skills:['French Translation'], credentialId:'', link:null },
@@ -15,7 +16,7 @@ const certifications = [
 <Layout title="Education & Certifications — Michel Deosaran" description="Michel Deosaran's education, academic honors, licenses, and certifications.">
  <div class="dossier-content">
   <p class="eyebrow">03 / EDUCATION RECORD</p><h1>Education &amp; <em>certifications.</em></h1>
-  <p class="lead">Academic foundations in computing, science, and mathematics. Continued learning in finance, software development, and languages.</p>
+  <p class="lead">RIBO Level 1 exam completed. B.Sc. in Computing &amp; Information Systems in progress, alongside continued learning in finance and languages.</p>
   <section aria-labelledby="education-heading">
    <h2 id="education-heading" class="text-3xl mb-6">Education</h2>
    <div class="space-y-6">{education.map((record,index)=><article class="card p-6 sm:p-8 animate-slide-in-left" style={`--index:${index}`}>

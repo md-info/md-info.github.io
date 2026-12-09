@@ -4,7 +4,7 @@ import Radio from '../components/Radio.astro';
 import { ClientRouter } from 'astro:transitions';
 import '../styles/night-city.css';
 interface Props { title?: string; description?: string; home?: boolean; }
-const { title = 'Michel Deosaran', description = 'Computing, cybersecurity, and business. The personal portfolio of Michel Deosaran.', home = false } = Astro.props;
+const { title = 'Michel Deosaran', description = 'Entry-level personal lines insurance broker candidate in the Greater Toronto Area. RIBO Level 1 exam completed; client services and relationship management experience.', home = false } = Astro.props;
 const path = Astro.url.pathname;
 const items = [
   ['/profile/', 'Enter profile', '01'], ['/projects/', 'Projects', '02'],
@@ -16,13 +16,13 @@ const items = [
 <html lang="en" data-theme="dark">
   <head>
     <meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="description" content={description} /><meta name="theme-color" content="#090c12" />
+    <meta name="description" content={description} /><meta name="theme-color" content="#091522" />
     <meta property="og:title" content={title} /><meta property="og:description" content={description} />
     <meta property="og:image" content="https://md-info.github.io/images/toronto-waterfront.jpg" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="preload" as="image" href="/images/toronto-waterfront.jpg" />
     <link rel="preconnect" href="https://fonts.googleapis.com" /><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;500;600;700;800&family=Rajdhani:wght@400;500;600;700&family=Noto+Sans+JP:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&family=Noto+Sans+JP:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
     <title>{title}</title><ClientRouter fallback="swap" />
   </head>
   <body class:list={['night-city', { 'is-home': home }]}>
@@ -37,7 +37,7 @@ const items = [
       {home && <aside class="menu-panel">
         <div class="radio-spectrum" aria-hidden="true" hidden>{Array.from({length:40},()=> <span></span>)}</div>
         <a href="/" class="identity" aria-label="Michel Deosaran main menu"><img class="identity-logo" src="/images/deosaran-michel.png" alt="Deosaran Michel" width="2170" height="725" /></a>
-        <p class="identity-caption">SOFTWARE · BUSINESS DEVELOPMENT</p>
+        <p class="identity-caption">CLIENT SERVICE · PERSONAL LINES</p>
         <div class="menu-heading"><span>MAIN MENU</span><span>MD / 001</span></div>
         <nav aria-label="Main menu" class="game-menu">
           {items.map(([href, label, number], index) => <a href={href} class:list={['menu-item', { active: index === 0 }]}><span class="menu-number">{number}</span><span>{label}</span><span class="menu-indicator" aria-hidden="true">↗</span></a>)}
