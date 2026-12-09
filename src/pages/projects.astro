@@ -1,14 +1,22 @@
 ---
 import Layout from '../layouts/Layout.astro';
 import { getCollection } from 'astro:content';
-const projects = (await getCollection('projects')).sort((a,b) => b.data.date.localeCompare(a.data.date));
+const relevantOrder = ['private-tutor-course-development', 'ipon-buffer'];
+const relevantIds = new Set(relevantOrder);
+const projects = (await getCollection('projects')).sort((a,b) => {
+  const aRank = relevantOrder.indexOf(a.id);
+  const bRank = relevantOrder.indexOf(b.id);
+  if (aRank >= 0 || bRank >= 0) return (aRank < 0 ? Infinity : aRank) - (bRank < 0 ? Infinity : bRank);
+  return b.data.date.localeCompare(a.data.date);
+});
 const categories = [...new Set(projects.map(p => p.data.category))];
+const relevantCount = projects.filter(project => relevantIds.has(project.id)).length;
 ---
 <Layout title="Selected Projects — Michel Deosaran" description="Selected projects demonstrating research, problem solving, business analysis, and clear communication.">
   <div class="dossier-content"><p class="eyebrow">02 / SELECTED PROJECTS</p><h1>Research. Judgment.<br /><em>Useful outcomes.</em></h1><p class="lead">Selected work that reflects how I approach research, problem solving, and explaining ideas to others.</p>
-    <div class="archive-filters" role="group" aria-label="Filter projects"><button data-category="all" aria-pressed="true">ALL PROJECTS</button>{categories.map(category => <button data-category={category} aria-pressed="false">{category}</button>)}</div>
-    <div class="project-grid">{projects.map(({id,data}, index) => <article class="project-file" data-project-category={data.category}><div class="project-file-top"><span>FILE / 0{index + 1}</span><span>↗</span></div><p class="eyebrow">{data.category}</p><h2>{data.title}</h2>{(data.dateLabel || data.event) && <p class="eyebrow">{[data.dateLabel,data.event].filter(Boolean).join(' · ')}</p>}<p>{data.description}</p><div class="skill-tags">{data.technologies.slice(0,3).map(tech => <span>{tech}</span>)}</div><button class="enter-button project-open" data-dialog={`project-${id}`}>OPEN DOSSIER <span>＋</span></button></article>)}</div>
-    <p id="project-count" class="archive-count" aria-live="polite">{projects.length} FILES AVAILABLE</p>
+    <div class="archive-filters" role="group" aria-label="Filter projects"><button data-category="relevant" aria-pressed="true">MOST RELEVANT</button>{categories.map(category => <button data-category={category} aria-pressed="false">{category}</button>)}<button data-category="all" aria-pressed="false">ALL PROJECTS</button></div>
+    <div class="project-grid">{projects.map(({id,data}, index) => <article class="project-file" data-project-category={data.category} data-project-relevant={relevantIds.has(id)} hidden={!relevantIds.has(id)}><div class="project-file-top"><span>FILE / 0{index + 1}</span><span>↗</span></div><p class="eyebrow">{data.category}</p><h2>{data.title}</h2>{(data.dateLabel || data.event) && <p class="eyebrow">{[data.dateLabel,data.event].filter(Boolean).join(' · ')}</p>}<p>{data.description}</p><div class="skill-tags">{data.technologies.slice(0,3).map(tech => <span>{tech}</span>)}</div><button class="enter-button project-open" data-dialog={`project-${id}`}>OPEN DOSSIER <span>＋</span></button></article>)}</div>
+    <p id="project-count" class="archive-count" aria-live="polite">{relevantCount} {relevantCount === 1 ? 'FILE' : 'FILES'} AVAILABLE</p>
     {projects.map(({id,data}) => <dialog id={`project-${id}`} class="project-dialog" aria-labelledby={`title-${id}`}><div class="dialog-top"><span>PROJECT DOSSIER</span><button class="project-close" aria-label="Close project">×</button></div><p class="eyebrow">{data.category}</p><h2 id={`title-${id}`}>{data.title}</h2>{(data.dateLabel || data.event) && <p class="eyebrow">{[data.dateLabel,data.event].filter(Boolean).join(' · ')}</p>}{data.association && <p class="project-detail-copy">Associated with {data.association}</p>}<p class="project-detail-copy">{data.detailedDescription}</p><div class="skill-tags">{data.technologies.map(tech => <span>{tech}</span>)}</div><div class="project-links">{data.deployedUrl && <a class="enter-button" href={data.deployedUrl} target="_blank" rel="noopener noreferrer">VIEW SUBMISSION ↗</a>}{data.githubUrl && data.githubUrl !== data.deployedUrl && <a class="enter-button" href={data.githubUrl} target="_blank" rel="noopener noreferrer">SOURCE ↗</a>}</div></dialog>)}
   </div>
   <script>
@@ -18,7 +26,14 @@ document.addEventListener("astro:page-load",()=>{
     const cards = [...document.querySelectorAll<HTMLElement>('[data-project-category]')];
     filters.forEach(button => button.addEventListener('click', () => {
       filters.forEach(filter => filter.setAttribute('aria-pressed', String(filter === button)));
-      cards.forEach(card => card.hidden = button.dataset.category !== 'all' && card.dataset.projectCategory !== button.dataset.category);
+      cards.forEach(card => {
+        const category = button.dataset.category;
+        card.hidden = category === 'all'
+          ? false
+          : category === 'relevant'
+            ? card.dataset.projectRelevant !== 'true'
+            : card.dataset.projectCategory !== category;
+      });
       const count = cards.filter(card => !card.hidden).length;
       document.querySelector('#project-count')!.textContent = `${count} ${count === 1 ? 'FILE' : 'FILES'} AVAILABLE`;
     }));
