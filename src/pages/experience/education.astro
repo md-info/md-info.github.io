@@ -1,42 +1,165 @@
 ---
 import Layout from '../../layouts/Layout.astro';
-const education = [
- { institution:'Athabasca University', program:'Bachelor of Science, Computing and Information Systems', dates:'May 2023 – Present', details:['Athabasca Philomatheans','2025–2026 Honor Roll'], skills:['Research Methods','Statistics'], links:[{label:'Program website',url:'https://www-preview.athabascau.ca/science-and-technology/programs/bachelor-of-science-in-computing-and-information-systems.html'}] },
- { institution:'Humber Polytechnic', program:'Coursework, Biomedical Sciences, General', dates:'Sep 2019 – May 2023', details:['Health Science Certificate','Research Fundraising Committee — Member','Biotechnology coursework','Paramedical Science coursework'], skills:['Leadership','Teamwork'], links:[] },
- { institution:'York University', program:'Coursework, Mathematics', dates:'Sep 2021 – May 2022', details:['Calculus II','Calculus I'], skills:['Advanced Mathematics'], links:[] },
+
+const records = [
+  {
+    id: 'ribo-level-1',
+    title: 'RIBO Level 1 Exam',
+    kind: 'LICENSING EXAM',
+    organization: 'Registered Insurance Brokers of Ontario',
+    dates: 'Exam completed',
+    description: 'Completed the RIBO Level 1 exam. Paper result: 79% (unofficial).',
+    details: 'Completed the RIBO Level 1 exam as preparation for an entry-level personal lines brokerage role. The 79% paper result is unofficial.',
+    categories: ['Most Relevant', 'Licenses & Certifications'],
+    skills: ['Personal Lines Insurance', 'Broker Licensing Preparation'],
+    links: [],
+  },
+  {
+    id: 'athabasca-bsc',
+    title: 'Bachelor of Science, Computing and Information Systems',
+    kind: 'DEGREE IN PROGRESS',
+    organization: 'Athabasca University',
+    dates: 'May 2023 – Present',
+    description: 'B.Sc. studies in Computing and Information Systems, with 2025–2026 Honor Roll recognition.',
+    details: 'Current B.Sc. studies in Computing and Information Systems. Academic highlights include the Athabasca Philomatheans and 2025–2026 Honor Roll.',
+    categories: ['Most Relevant', 'Education'],
+    skills: ['Computing & Information Systems', 'Research Methods', 'Statistics'],
+    links: [
+      { label: 'Program website', url: 'https://www-preview.athabascau.ca/science-and-technology/programs/bachelor-of-science-in-computing-and-information-systems.html' },
+      { label: 'Coursework archive', url: '/coursework/' },
+    ],
+  },
+  {
+    id: 'humber-coursework',
+    title: 'Coursework, Biomedical Sciences',
+    kind: 'POSTSECONDARY COURSEWORK',
+    organization: 'Humber Polytechnic',
+    dates: 'Sep 2019 – May 2023',
+    description: 'Biomedical sciences coursework and Health Science Certificate.',
+    details: 'Completed coursework in biotechnology and paramedical science, earned a Health Science Certificate, and served on the Research Fundraising Committee.',
+    categories: ['Education'],
+    skills: ['Leadership', 'Teamwork'],
+    links: [],
+  },
+  {
+    id: 'york-coursework',
+    title: 'Coursework, Mathematics',
+    kind: 'POSTSECONDARY COURSEWORK',
+    organization: 'York University',
+    dates: 'Sep 2021 – May 2022',
+    description: 'Completed Calculus I and Calculus II.',
+    details: 'University-level coursework in Calculus I and Calculus II.',
+    categories: ['Education'],
+    skills: ['Advanced Mathematics'],
+    links: [],
+  },
+  {
+    id: 'quantitative-finance',
+    title: 'Education in Quantitative Finance',
+    kind: 'ONLINE COURSE CERTIFICATE',
+    organization: 'Udemy',
+    dates: 'Completed Aug 2026',
+    description: 'Algorithmic Stock Trading and Equity Investing with Python, taught by Alexander Hagmann.',
+    details: 'Completed Algorithmic Stock Trading and Equity Investing with Python, taught by Alexander Hagmann, on August 26, 2026.',
+    categories: ['Additional Learning'],
+    skills: ['Financial Modeling', 'Investment Analysis'],
+    links: [{ label: 'Udemy profile', url: 'https://www.udemy.com/user/mikey-deosaran/' }],
+  },
+  {
+    id: 'japanese-language',
+    title: 'Upper Intermediate (CEFR)',
+    kind: 'LANGUAGE STUDY',
+    organization: 'The Japan Foundation, Toronto',
+    dates: 'Ongoing study',
+    description: 'Japanese language studies.',
+    details: 'Upper-intermediate Japanese language studies through The Japan Foundation, Toronto.',
+    categories: ['Additional Learning'],
+    skills: ['Japanese'],
+    links: [{ label: 'Learning profile', url: 'https://www.italki.com/user/33018287' }],
+  },
+  {
+    id: 'bilingual-studies',
+    title: 'Bilingual Studies (OSSD)',
+    kind: 'SECONDARY SCHOOL CREDENTIAL',
+    organization: 'Ontario Ministry of Education',
+    dates: '',
+    description: 'Bilingual studies with French translation skills.',
+    details: 'Ontario Secondary School Diploma bilingual studies, with French translation skills.',
+    categories: ['Additional Learning'],
+    skills: ['French Translation'],
+    links: [],
+  },
+  {
+    id: 'software-development',
+    title: 'Education in Software Development',
+    kind: 'ONLINE COURSE CERTIFICATE',
+    organization: 'Udemy',
+    dates: 'Completed Aug 2026',
+    description: 'The Web Developer Bootcamp 2026, taught by Colt Steele.',
+    details: 'Completed The Web Developer Bootcamp 2026, taught by Colt Steele, on August 26, 2026.',
+    categories: ['Additional Learning'],
+    skills: ['Web Development'],
+    links: [{ label: 'Show credential', url: 'https://www.udemy.com/certificate/UC-3440d788-4ccf-40e7-a96f-ffb721dca650/' }],
+  },
 ];
-const certifications = [
- { title:'Level 1 – Entry-Level Broker Exam (RIBO)', issuer:'Insurance Institute of Canada', description:'Successfully completed the RIBO Level 1 exam with a score of 79%.', skills:['Personal Lines Insurance','Broker Licensing Preparation'], credentialId:'', link:null },
- { title:'Education in Quantitative Finance (Cert.)', issuer:'Udemy', description:'Completed Algorithmic Stock Trading and Equity Investing with Python, taught by Alexander Hagmann, on August 26, 2026.', skills:['Financial Modeling','Investment Analysis'], credentialId:'', link:{label:'Udemy profile',url:'https://www.udemy.com/user/mikey-deosaran/'} },
- { title:'Upper Intermediate (CEFR)', issuer:'The Japan Foundation, Toronto', description:'Japanese language studies.', skills:['英訳','Japanese Translation'], credentialId:'', link:{label:'Learning profile',url:'https://www.italki.com/user/33018287'} },
- { title:'Bilingual Studies (OSSD)', issuer:'Ontario Ministry of Education', description:'Bilingual studies with French translation skills.', skills:['French Translation'], credentialId:'', link:null },
- { title:'Education in Software Development (Cert.)', issuer:'Udemy', description:'Completed The Web Developer Bootcamp 2026, taught by Colt Steele, on August 26, 2026.', skills:['Web Development'], credentialId:'UC-3440d788-4ccf-40e7-a96f-ffb721dca650', link:{label:'Show credential',url:'https://www.udemy.com/certificate/UC-3440d788-4ccf-40e7-a96f-ffb721dca650/'} },
-];
+
+const filters = ['Most Relevant', 'Education', 'Licenses & Certifications', 'Additional Learning', 'All Records'];
+const visibleRecords = records.filter(record => record.categories.includes('Most Relevant'));
 ---
-<Layout title="Education & Certifications — Michel Deosaran" description="Michel Deosaran's education, academic honors, licenses, and certifications.">
+<Layout title="Education & Certifications — Michel Deosaran" description="Michel Deosaran's education, academic honors, RIBO Level 1 exam, and continued learning.">
  <div class="dossier-content">
   <p class="eyebrow">03 / EDUCATION RECORD</p><h1>Education &amp; <em>certifications.</em></h1>
-  <p class="lead">RIBO Level 1 exam completed. B.Sc. in Computing &amp; Information Systems in progress, alongside continued learning in finance and languages.</p>
-  <section aria-labelledby="education-heading">
-   <h2 id="education-heading" class="text-3xl mb-6">Education</h2>
-   <div class="space-y-6">{education.map((record,index)=><article class="card p-6 sm:p-8 animate-slide-in-left" style={`--index:${index}`}>
-    <p class="eyebrow mb-3">{record.dates}</p><h3 class="text-2xl text-accent mb-2">{record.institution}</h3>
-    <p class="text-xl text-accent mb-5">{record.program}</p>
-    <ul class="body-copy list-disc pl-6 mb-5">{record.details.map(detail=><li>{detail}</li>)}</ul>
-    <div class="skill-tags" aria-label="Skills">{record.skills.map(skill=><span>{skill}</span>)}</div>
-    <div class="project-links">{record.links.map(link=><a class="enter-button" href={link.url} target="_blank" rel="noopener noreferrer">{link.label} ↗</a>)}{index===0 && <a class="enter-button" href="/coursework/">Coursework archive ↗</a>}</div>
-   </article>)}</div>
-  </section>
-  <section aria-labelledby="certifications-heading" class="mt-12">
-   <h2 id="certifications-heading" class="text-3xl mb-6">Licenses &amp; certifications</h2>
-   <div class="project-grid">{certifications.map((record,index)=><article class="card p-6 sm:p-8 animate-slide-in-left" style={`--index:${index}`}>
-    <p class="eyebrow mb-3">{record.issuer}</p><h3 class="text-2xl text-accent mb-4">{record.title}</h3>
-    <p class="body-copy">{record.description}</p>
-    {record.credentialId && <p class="text-accent mt-4 break-all">Credential ID: {record.credentialId}</p>}
-    <div class="skill-tags" aria-label="Skills">{record.skills.map(skill=><span>{skill}</span>)}</div>
-    {record.link && <a class="enter-button" href={record.link.url} target="_blank" rel="noopener noreferrer">{record.link.label} ↗</a>}
-   </article>)}</div>
-  </section>
+  <p class="lead">RIBO Level 1 exam completed. B.Sc. in Computing &amp; Information Systems in progress, alongside continued learning.</p>
+  <div class="archive-filters" role="group" aria-label="Filter education records">
+   {filters.map((filter, index) => <button data-education-filter={filter} aria-pressed={index === 0}>{filter.toUpperCase()}</button>)}
+  </div>
+  <div class="project-grid">
+   {records.map((record, index) => <article class="project-file" data-education-categories={record.categories.join('|')} hidden={!visibleRecords.includes(record)}>
+    <div class="project-file-top"><span>RECORD / {String(index + 1).padStart(2, '0')}</span><span>↗</span></div>
+    <p class="eyebrow">{record.kind}</p><h2>{record.title}</h2>
+    <p class="eyebrow">{record.organization}{record.dates && ` · ${record.dates}`}</p>
+    <p>{record.description}</p>
+    <div class="skill-tags">{record.skills.slice(0, 3).map(skill => <span>{skill}</span>)}</div>
+    <button class="enter-button education-open" data-dialog={`education-${record.id}`}>OPEN RECORD <span>＋</span></button>
+   </article>)}
+  </div>
+  <p id="education-count" class="archive-count" aria-live="polite">{visibleRecords.length} RECORDS SHOWN</p>
+  {records.map(record => <dialog id={`education-${record.id}`} class="project-dialog" aria-labelledby={`education-title-${record.id}`}>
+   <div class="dialog-top"><span>EDUCATION DOSSIER</span><button class="education-close" aria-label="Close record">×</button></div>
+   <p class="eyebrow">{record.kind}</p><h2 id={`education-title-${record.id}`}>{record.title}</h2>
+   <p class="eyebrow">{record.organization}{record.dates && ` · ${record.dates}`}</p>
+   <p class="project-detail-copy">{record.details}</p>
+   <div class="skill-tags">{record.skills.map(skill => <span>{skill}</span>)}</div>
+   <div class="project-links">{record.links.map(link => <a class="enter-button" href={link.url} target={link.url.startsWith('http') ? '_blank' : undefined} rel={link.url.startsWith('http') ? 'noopener noreferrer' : undefined}>{link.label} ↗</a>)}</div>
+  </dialog>)}
   <a class="record-back" href="/experience/">← EXPERIENCE ARCHIVE</a>
  </div>
 </Layout>
+
+<script>
+document.addEventListener('astro:page-load', () => {
+  const filters = [...document.querySelectorAll<HTMLButtonElement>('[data-education-filter]')];
+  const cards = [...document.querySelectorAll<HTMLElement>('[data-education-categories]')];
+  const count = document.querySelector<HTMLElement>('#education-count');
+  filters.forEach(button => button.addEventListener('click', () => {
+    filters.forEach(filter => filter.setAttribute('aria-pressed', String(filter === button)));
+    const category = button.dataset.educationFilter!;
+    cards.forEach(card => {
+      const categories = card.dataset.educationCategories!.split('|');
+      card.hidden = category !== 'All Records' && !categories.includes(category);
+    });
+    const visibleCount = cards.filter(card => !card.hidden).length;
+    if (count) count.textContent = `${visibleCount} ${visibleCount === 1 ? 'RECORD' : 'RECORDS'} SHOWN`;
+  }));
+  document.querySelectorAll<HTMLButtonElement>('.education-open').forEach(button => button.addEventListener('click', () => {
+    (document.getElementById(button.dataset.dialog!) as HTMLDialogElement).showModal();
+  }));
+  document.querySelectorAll<HTMLDialogElement>('.project-dialog').forEach(dialog => {
+    dialog.querySelector('.education-close')?.addEventListener('click', () => dialog.close());
+    dialog.addEventListener('click', event => {
+      const rect = dialog.getBoundingClientRect();
+      if (event.target === dialog && (event.clientX < rect.left || event.clientX > rect.right || event.clientY < rect.top || event.clientY > rect.bottom)) dialog.close();
+    });
+  });
+});
+</script>
