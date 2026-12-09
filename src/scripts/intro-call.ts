@@ -75,8 +75,8 @@ const threads:Record<string,Thread> = {
   },
   "city": {
     "line": "My real estate research has made me curious about how a property's location, use, and physical details shape the questions people need to ask. That's a natural connection to personal property coverage.",
-    "action": "Show me the property research.",
-    "href": "/research/",
+    "action": "See my work experience.",
+    "href": "/experience/work/",
     "farewell": "I approach property information with curiosity and attention to detail. Insurance training and experienced brokers are essential to applying that knowledge responsibly.",
     "options": [
       {
@@ -123,8 +123,8 @@ const threads:Record<string,Thread> = {
   },
   "evidence": {
     "line": "My property research has trained me to check where information came from and distinguish what's confirmed from what still needs a closer look. In insurance, I know accuracy, product knowledge, and guidance from experienced brokers are essential.",
-    "action": "See the property research.",
-    "href": "/research/",
+    "action": "See my work experience.",
+    "href": "/experience/work/",
     "farewell": "I want clients and colleagues to know what I have confirmed, what I still need to check, and when I will follow up.",
     "options": [
       {

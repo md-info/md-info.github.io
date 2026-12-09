@@ -6,7 +6,7 @@ category: "Coursework"
 folder: "Coursework/COMP 437 Computer Networks/Unit 2"
 tags: ["computer-networks"]
 listed: false
-draft: false
+draft: true
 ---
 
 # Text-to-Speech Q&A Document for Exam Prep: Domain Name System (DNS)

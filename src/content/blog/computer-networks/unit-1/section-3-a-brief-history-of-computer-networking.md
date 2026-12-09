@@ -6,7 +6,7 @@ category: "Coursework"
 folder: "Coursework/COMP 437 Computer Networks/Unit 1"
 tags: ["computer-networks"]
 listed: false
-draft: false
+draft: true
 ---
 
 Here is a comprehensive Text-to-Speech Q&A document for Exam Prep, based solely on the historical and technical content of the course material. It contains no meta questions about assignments, tasks, or course logistics.

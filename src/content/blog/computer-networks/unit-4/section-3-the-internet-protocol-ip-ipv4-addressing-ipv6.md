@@ -6,7 +6,7 @@ category: "Coursework"
 folder: "Coursework/COMP 437 Computer Networks/Unit 4"
 tags: ["computer-networks"]
 listed: false
-draft: false
+draft: true
 ---
 
 Here is a comprehensive Text-to-Speech Q&A document for exam preparation, based on the provided file content. It is designed to be read aloud, with clear questions and detailed, rigorous answers.

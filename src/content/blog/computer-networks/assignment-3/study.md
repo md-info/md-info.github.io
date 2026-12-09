@@ -6,7 +6,7 @@ category: "Coursework"
 folder: "Coursework/COMP 437 Computer Networks/Assignment 3"
 tags: ["computer-networks"]
 listed: false
-draft: false
+draft: true
 ---
 
 # COMP347 Assignment 3 – Exam Prep Q&A

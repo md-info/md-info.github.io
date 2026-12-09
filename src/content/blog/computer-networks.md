@@ -5,7 +5,7 @@ publishDate: 2026-10-01
 category: "Coursework"
 folder: "Coursework/COMP 437 Computer Networks"
 tags: ["computer-networks", "study-notes"]
-draft: false
+draft: true
 ---
 
 Explore the course folders in the note explorer, or open a note below.
