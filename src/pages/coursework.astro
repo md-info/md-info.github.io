@@ -100,10 +100,11 @@ sortedYears.forEach(year => {
 											<span class="text-secondary">•</span>
 											<span class="text-secondary">{course.institution}</span>
 										</div>
-										<div class="flex items-center gap-2">
+										<div class="flex flex-wrap items-center gap-2">
 											<span class="text-sm bg-surface-alt text-primary px-2 py-1 rounded">{course.semester}</span>
 											<span class="text-sm border border-color px-2 py-1 text-accent">{course.status}</span>
-                      <span class="text-sm border border-color px-2 py-1 text-accent">Final Grade: {course.grade}</span>
+											{course.status === 'Completed' && course.grade && course.grade !== '-' && <span class="text-sm border border-color px-2 py-1 text-accent">Final Grade: {course.grade}</span>}
+											{course.status === 'In Progress' && course.grade && course.grade !== '-' && <span class="text-sm border border-color px-2 py-1 text-accent">In-Progress Grade: {course.grade}</span>}
 										</div>
 									</div>
 									<div class="flex-shrink-0">
@@ -188,6 +189,14 @@ sortedYears.forEach(year => {
 				</div>
 			</div>
       -->
+
+			<div class="text-center mt-12">
+				<p class="text-secondary mb-3">For letter grade conversions to percentages or grade points, see Athabasca University’s grading scales:</p>
+				<p class="flex flex-wrap justify-center gap-4">
+					<a class="text-accent underline" href="https://ous.athabascau.ca/policy/registry/undergraduategradingpolicy2002.htm" target="_blank" rel="noopener noreferrer">Undergraduate grading ↗</a>
+					<a class="text-accent underline" href="https://ous.athabascau.ca/policy/registry/graduategrading.htm" target="_blank" rel="noopener noreferrer">Graduate grading ↗</a>
+				</p>
+			</div>
 
 			<!-- Browse Blog Button -->
 			<div class="text-center mt-12 animate-fade-in">
