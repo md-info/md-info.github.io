@@ -7,9 +7,8 @@ interface Props { title?: string; description?: string; home?: boolean; }
 const { title = 'Michel Deosaran', description = 'Entry-level personal lines insurance broker candidate in the Greater Toronto Area. RIBO Level 1 exam completed; client services and relationship management experience.', home = false } = Astro.props;
 const path = Astro.url.pathname;
 const items = [
-  ['/profile/', 'Enter profile', '01'], ['/projects/', 'Projects', '02'],
-  ['/experience/', 'Experience', '03'], ['/coursework/', 'Coursework', '04'],
-  ['/blog/', 'Journal', '05'], ['/contact/', 'Connect', '06'],
+  ['/profile/', 'Enter profile', '01'], ['/experience/', 'Experience', '02'],
+  ['/coursework/', 'Coursework', '03'], ['/blog/', 'Journal', '04'], ['/contact/', 'Connect', '05'],
 ];
 ---
 <!doctype html>
