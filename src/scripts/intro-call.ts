@@ -3,7 +3,6 @@ import { navigate } from 'astro:transitions/client';
 document.addEventListener('astro:page-load',()=>{
 if(!document.querySelector('#incoming-call'))return;
 const choices = document.querySelector<HTMLElement>('#dialogue-choices')!;
-const returning = document.querySelector<HTMLElement>('#return-profile')!;
 const speaker = document.querySelector<HTMLElement>('.dialogue-speaker')!;
 const line = document.querySelector<HTMLElement>('#dialogue-line')!;
 const subtitle = document.querySelector<HTMLElement>('#call-subtitle')!;
@@ -165,7 +164,7 @@ function delay(ms:number) { return new Promise<void>(resolve=>{const id=window.s
 function cancel() { generation++; timers.forEach(id=>clearTimeout(id)); timers.clear(); }
 function restore() {
  cancel(); window.dispatchEvent(new CustomEvent('portfolio-call',{detail:false})); inCall=false; incoming.hidden=true; active.hidden=true; choices.hidden=true;
- returning.hidden=false; subtitle.hidden=false; speaker.hidden=true; line.textContent=introduction;
+ subtitle.hidden=false; speaker.hidden=true; line.textContent=introduction;
 }
 async function say(name:string,text:string,token:number) {
  if(token!==generation) return false;
@@ -204,7 +203,7 @@ if(readSession('md-intro-complete')!=='yes' && readSession('md-call-dismissed')!
   if(!inCall) { incoming.hidden=false; announcement.textContent='Incoming call from Michel. Answer or decline.'; }
  })();
  document.querySelector('#answer-call')!.addEventListener('click',async()=>{
-  if(inCall) return; cancel(); inCall=true; window.dispatchEvent(new CustomEvent('portfolio-call',{detail:true})); incoming.hidden=true; active.hidden=false; returning.hidden=true;
+  if(inCall) return; cancel(); inCall=true; window.dispatchEvent(new CustomEvent('portfolio-call',{detail:true})); incoming.hidden=true; active.hidden=false;
   const token=generation;
   const greeting=say('Michel',"Hey. You found the place. I was wondering who'd turn up.",token);
   if(mobileCall.matches)requestAnimationFrame(()=>{
@@ -214,7 +213,7 @@ if(readSession('md-intro-complete')!=='yes' && readSession('md-call-dismissed')!
   if(!await greeting)return;
   if(await say('Michel',introduction,token)) { revealChoices(); progress.focus({preventScroll:true}); }
  });
- for(const id of ['decline-call','end-call']) document.querySelector('#'+id)!.addEventListener('click',()=>{saveSession('md-call-dismissed','yes');restore();returning.focus({preventScroll:true});});
+ for(const id of ['decline-call','end-call']) document.querySelector('#'+id)!.addEventListener('click',()=>{saveSession('md-call-dismissed','yes');restore();document.querySelector<HTMLElement>('#content')?.focus({preventScroll:true});});
  replyButtons.forEach(button=>button.addEventListener('click',async()=>{
   if(!inCall || choices.hidden || button.disabled) return;
   const key=button.dataset.reply!; const userLine=button.querySelector('.reply-text')!.textContent!;
