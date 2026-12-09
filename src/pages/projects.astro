@@ -16,7 +16,7 @@ const relevantCount = projects.filter(project => relevantIds.has(project.id)).le
   <div class="dossier-content"><p class="eyebrow">02 / SELECTED PROJECTS</p><h1>Research. Judgment.<br /><em>Useful outcomes.</em></h1><p class="lead">Selected work that reflects how I approach research, problem solving, and explaining ideas to others.</p>
     <div class="archive-filters" role="group" aria-label="Filter projects"><button data-category="relevant" aria-pressed="true">MOST RELEVANT</button>{categories.map(category => <button data-category={category} aria-pressed="false">{category}</button>)}<button data-category="all" aria-pressed="false">ALL PROJECTS</button></div>
     <div class="project-grid">{projects.map(({id,data}, index) => <article class="project-file" data-project-category={data.category} data-project-relevant={relevantIds.has(id)} hidden={!relevantIds.has(id)}><div class="project-file-top"><span>FILE / 0{index + 1}</span><span>↗</span></div><p class="eyebrow">{data.category}</p><h2>{data.title}</h2>{(data.dateLabel || data.event) && <p class="eyebrow">{[data.dateLabel,data.event].filter(Boolean).join(' · ')}</p>}<p>{data.description}</p><div class="skill-tags">{data.technologies.slice(0,3).map(tech => <span>{tech}</span>)}</div><button class="enter-button project-open" data-dialog={`project-${id}`}>OPEN DOSSIER <span>＋</span></button></article>)}</div>
-    <p id="project-count" class="archive-count" aria-live="polite">{relevantCount} {relevantCount === 1 ? 'FILE' : 'FILES'} AVAILABLE</p>
+    <p id="project-count" class="archive-count" aria-live="polite">{relevantCount} {relevantCount === 1 ? 'FILE' : 'FILES'} SHOWN</p>
     {projects.map(({id,data}) => <dialog id={`project-${id}`} class="project-dialog" aria-labelledby={`title-${id}`}><div class="dialog-top"><span>PROJECT DOSSIER</span><button class="project-close" aria-label="Close project">×</button></div><p class="eyebrow">{data.category}</p><h2 id={`title-${id}`}>{data.title}</h2>{(data.dateLabel || data.event) && <p class="eyebrow">{[data.dateLabel,data.event].filter(Boolean).join(' · ')}</p>}{data.association && <p class="project-detail-copy">Associated with {data.association}</p>}<p class="project-detail-copy">{data.detailedDescription}</p><div class="skill-tags">{data.technologies.map(tech => <span>{tech}</span>)}</div><div class="project-links">{data.deployedUrl && <a class="enter-button" href={data.deployedUrl} target="_blank" rel="noopener noreferrer">VIEW SUBMISSION ↗</a>}{data.githubUrl && data.githubUrl !== data.deployedUrl && <a class="enter-button" href={data.githubUrl} target="_blank" rel="noopener noreferrer">SOURCE ↗</a>}</div></dialog>)}
     <a class="record-back" href="/experience/">← EXPERIENCE ARCHIVE</a>
   </div>
@@ -36,7 +36,7 @@ document.addEventListener("astro:page-load",()=>{
             : card.dataset.projectCategory !== category;
       });
       const count = cards.filter(card => !card.hidden).length;
-      document.querySelector('#project-count')!.textContent = `${count} ${count === 1 ? 'FILE' : 'FILES'} AVAILABLE`;
+      document.querySelector('#project-count')!.textContent = `${count} ${count === 1 ? 'FILE' : 'FILES'} SHOWN`;
     }));
     document.querySelectorAll<HTMLButtonElement>('.project-open').forEach(button => button.addEventListener('click', () => (document.getElementById(button.dataset.dialog!) as HTMLDialogElement).showModal()));
     document.querySelectorAll<HTMLDialogElement>('.project-dialog').forEach(dialog => {
