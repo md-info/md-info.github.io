@@ -6,6 +6,11 @@ const dialog = document.querySelector<HTMLDialogElement>('#settings-dialog')!;
 const resumeDialog = document.querySelector<HTMLDialogElement>('#download-cv-dialog');
 document.querySelector<HTMLButtonElement>('#download-cv-open')?.addEventListener('click',()=>resumeDialog?.showModal());
 document.querySelector<HTMLButtonElement>('#download-cv-close')?.addEventListener('click',()=>resumeDialog?.close());
+resumeDialog?.addEventListener('click',event=>{
+  if(event.target!==resumeDialog)return;
+  const rect=resumeDialog.getBoundingClientRect();
+  if(event.clientX<rect.left||event.clientX>rect.right||event.clientY<rect.top||event.clientY>rect.bottom)resumeDialog.close();
+});
 resumeDialog?.querySelectorAll<HTMLAnchorElement>('a[download]').forEach(link=>link.addEventListener('click',()=>resumeDialog.close()));
 const motion = document.querySelector<HTMLInputElement>('#motion-setting')!;
 const sound = document.querySelector<HTMLInputElement>('#sound-setting')!;

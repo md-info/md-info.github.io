@@ -505,10 +505,10 @@ html[lang='ja'] .night-city .note-body { font-family:'DM Sans',sans-serif; }
 .profile-greeting { color:#e1e8ef; font-size:18px; line-height:1.4; margin:0 0 2px; }
 .night-city .profile-hero h1 { color:#f3f6f9; font-size:clamp(46px,5vw,74px); font-weight:700; letter-spacing:-1.5px; line-height:1.1; margin:0 0 20px; text-transform:none; }
 .profile-hero .home-description { width:min(100%,900px); margin:0 auto 26px; padding:0; border:0; background:none; box-shadow:none; backdrop-filter:none; color:#e1e8ef; font-size:20px; line-height:1.55; }
-.profile-hero .download-cv-trigger { margin:8px 0 0; padding:11px 22px; gap:11px; border:1px solid #63b6eb88; border-radius:999px; color:#fff; background:#102844dd; box-shadow:0 0 24px #2f83b526; font:500 16px/1.2 'DM Sans',sans-serif; letter-spacing:.2px; text-transform:none; }
-.profile-hero .download-cv-trigger:hover,.profile-hero .download-cv-trigger:focus-visible { color:#fff; background:#193c5b; border-color:#8fc8ef; }
+.profile-hero .download-cv-trigger { margin:8px 0 0; padding:14px 27px; gap:12px; border:1px solid #63b6eb88; border-radius:999px; color:#fff; background:#102844dd; box-shadow:0 0 24px #2f83b526; font:500 16px/1.2 'DM Sans',sans-serif; letter-spacing:.2px; text-transform:none; transition:transform 170ms ease,background-color 170ms ease,border-color 170ms ease,box-shadow 170ms ease; }
+.profile-hero .download-cv-trigger:hover,.profile-hero .download-cv-trigger:focus-visible { color:#fff; background:#193c5b; border-color:#8fc8ef; transform:scale(1.04); box-shadow:0 0 28px #2f83b544; }
 .profile-hero .pdf-mark { display:grid; width:16px; height:16px; place-items:center; border-radius:3px; color:#071522; background:#8fc8ef; font:700 8px/1 'IBM Plex Mono',monospace; }
-.profile-hero .download-chevron { margin-left:4px; color:#8fc8ef; font-size:19px; line-height:12px; }
+.profile-hero .download-chevron { display:block; flex:none; width:16px; height:16px; margin-left:3px; fill:none; stroke:#8fc8ef; stroke-width:1.7; stroke-linecap:round; stroke-linejoin:round; }
 @media (max-width:1250px) { .home-screen { padding:30px 34px 24px; } }
 @media (max-width:700px) {
  .home-screen { padding:22px 16px 28px; }
@@ -523,5 +523,6 @@ html[lang='ja'] .night-city .note-body { font-family:'DM Sans',sans-serif; }
  .profile-greeting { font-size:16px; }
  .night-city .profile-hero h1 { font-size:46px; margin-bottom:12px; }
  .profile-hero .home-description { font-size:17px; line-height:1.42; margin-bottom:14px; }
- .profile-hero .download-cv-trigger { margin-top:4px; padding:9px 18px; }
+ .profile-hero .download-cv-trigger { margin-top:4px; padding:11px 22px; }
 }
+@media (prefers-reduced-motion:reduce) { .profile-hero .download-cv-trigger { transition:none; } .profile-hero .download-cv-trigger:hover,.profile-hero .download-cv-trigger:focus-visible { transform:none; } }
