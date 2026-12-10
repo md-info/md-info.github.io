@@ -9,6 +9,9 @@ const subtitle = document.querySelector<HTMLElement>('#call-subtitle')!;
 const announcement = document.querySelector<HTMLElement>('#call-announcement')!;
 const incoming = document.querySelector<HTMLElement>('#incoming-call')!;
 const active = document.querySelector<HTMLElement>('#active-call')!;
+const home = document.querySelector<HTMLElement>('#content')!;
+const endCallButton = document.querySelector<HTMLButtonElement>('#end-call')!;
+const callLanguageGroup = active.querySelector<HTMLElement>('.call-languages')!;
 const languageButtons=[...active.querySelectorAll<HTMLButtonElement>('[data-call-language]')];
 function updateCallLanguage(){languageButtons.forEach(button=>button.setAttribute('aria-pressed',String(button.dataset.callLanguage===getLocale())));}
 languageButtons.forEach(button=>button.addEventListener('click',()=>setLocale(button.dataset.callLanguage as Locale)));
@@ -162,8 +165,10 @@ let thread='root';
 const timers = new Set<number>();
 function delay(ms:number) { return new Promise<void>(resolve=>{const id=window.setTimeout(()=>{timers.delete(id);resolve();},ms);timers.add(id);}); }
 function cancel() { generation++; timers.forEach(id=>clearTimeout(id)); timers.clear(); }
-function restore() {
- cancel(); window.dispatchEvent(new CustomEvent('portfolio-call',{detail:false})); inCall=false; incoming.hidden=true; active.hidden=true; choices.hidden=true;
+function restore(keepPortrait=false) {
+ cancel(); window.dispatchEvent(new CustomEvent('portfolio-call',{detail:false})); inCall=false; incoming.hidden=true; active.hidden=!keepPortrait; choices.hidden=true;
+ home.classList.toggle('call-ended',keepPortrait); active.classList.toggle('portrait-idle',keepPortrait);
+ endCallButton.hidden=keepPortrait; callLanguageGroup.hidden=keepPortrait;
  subtitle.hidden=false; speaker.hidden=true; line.textContent=introduction;
 }
 async function say(name:string,text:string,token:number) {
@@ -203,7 +208,7 @@ if(readSession('md-intro-complete')!=='yes' && readSession('md-call-dismissed')!
   if(!inCall) { incoming.hidden=false; announcement.textContent='Incoming call from Michel. Answer or decline.'; }
  })();
  document.querySelector('#answer-call')!.addEventListener('click',async()=>{
-  if(inCall) return; cancel(); inCall=true; window.dispatchEvent(new CustomEvent('portfolio-call',{detail:true})); incoming.hidden=true; active.hidden=false;
+  if(inCall) return; cancel(); inCall=true; home.classList.remove('call-ended'); active.classList.remove('portrait-idle'); endCallButton.hidden=false; callLanguageGroup.hidden=false; window.dispatchEvent(new CustomEvent('portfolio-call',{detail:true})); incoming.hidden=true; active.hidden=false;
   const token=generation;
   const greeting=say('Michel',"Hey. You found the place. I was wondering who'd turn up.",token);
   if(mobileCall.matches)requestAnimationFrame(()=>{
@@ -213,7 +218,8 @@ if(readSession('md-intro-complete')!=='yes' && readSession('md-call-dismissed')!
   if(!await greeting)return;
   if(await say('Michel',introduction,token)) { revealChoices(); progress.focus({preventScroll:true}); }
  });
- for(const id of ['decline-call','end-call']) document.querySelector('#'+id)!.addEventListener('click',()=>{saveSession('md-call-dismissed','yes');restore();document.querySelector<HTMLElement>('#content')?.focus({preventScroll:true});});
+ document.querySelector('#decline-call')!.addEventListener('click',()=>{saveSession('md-call-dismissed','yes');restore();home.focus({preventScroll:true});});
+ endCallButton.addEventListener('click',()=>{saveSession('md-call-dismissed','yes');restore(true);home.focus({preventScroll:true});});
  replyButtons.forEach(button=>button.addEventListener('click',async()=>{
   if(!inCall || choices.hidden || button.disabled) return;
   const key=button.dataset.reply!; const userLine=button.querySelector('.reply-text')!.textContent!;

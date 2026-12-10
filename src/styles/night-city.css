@@ -469,3 +469,30 @@ html[lang='ja'] .night-city .note-body { font-family:'DM Sans',sans-serif; }
 .call-languages button { font:10px 'IBM Plex Mono',monospace; color:var(--hud-cyan); padding:3px 6px; border:1px solid transparent; }
 .call-languages button[aria-pressed='true'] { color:var(--hud-yellow); border-color:#8fc8ef55; }
 .dialogue-choice[hidden] { display:none; }
+
+/* Keep the résumé action with the career details at the foot of the home view. */
+.home-bottom { align-items:center; }
+.home-bottom .download-cv-trigger { margin:0 0 0 auto; padding:12px 18px; font-size:17px; }
+@media (max-width:1250px) {
+ .home-bottom { align-items:center; flex-direction:row; }
+}
+@media (max-width:700px) {
+ .is-home .home-bottom { display:flex; flex-direction:row; flex-wrap:wrap; align-items:center; margin-top:18px; gap:14px; }
+ .home-bottom .download-cv-trigger { margin-left:auto; }
+}
+
+/* Leave a quiet portrait on screen once the introductory call ends. */
+.active-call.portrait-idle { width:168px; }
+.portrait-idle .call-label { color:#d7e3ee; margin-bottom:8px; }
+.portrait-idle .call-label span { display:none; }
+.portrait-idle .caller-feed { height:145px; border-color:#63b6eb88; }
+.home-screen.call-ended { padding-top:34px; }
+.home-screen.call-ended .home-topline { display:flex; }
+.home-screen.call-ended .welcome-copy { padding-top:0; margin:auto; }
+.home-screen.call-ended .home-bottom { display:flex; }
+@media (max-width:700px) {
+ .active-call.portrait-idle { width:120px; }
+ .portrait-idle .caller-feed { height:108px; }
+ .home-screen.call-ended { padding-top:12px; }
+ .home-screen.call-ended .welcome-copy { padding-top:0; margin:0 auto 16px; }
+}
