@@ -4,7 +4,7 @@ import Radio from '../components/Radio.astro';
 import { ClientRouter } from 'astro:transitions';
 import '../styles/night-city.css';
 interface Props { title?: string; description?: string; home?: boolean; }
-const { title = 'Michel Deosaran', description = 'Entry-level personal lines insurance broker candidate in the Greater Toronto Area. RIBO Level 1 exam completed; client services and relationship management experience.', home = false } = Astro.props;
+const { title = 'Michel Deosaran', description = 'Insurance broker candidate with client services experience and completed RIBO Level 1 exam.', home = false } = Astro.props;
 const path = Astro.url.pathname;
 const items = [
   ['/profile/', 'Enter profile', '01'], ['/experience/', 'Experience', '02'],
@@ -36,7 +36,7 @@ const items = [
       {home && <aside class="menu-panel">
         <div class="radio-spectrum" aria-hidden="true" hidden>{Array.from({length:40},()=> <span></span>)}</div>
         <a href="/" class="identity" aria-label="Michel Deosaran main menu"><img class="identity-logo" src="/images/deosaran-michel-white-blue.png" alt="Deosaran Michel" width="2168" height="725" /></a>
-        <p class="identity-caption">CLIENT SERVICE · PERSONAL LINES</p>
+        <p class="identity-caption">CLIENT SERVICE · IB CANDIDATE</p>
         <div class="menu-heading"><span>MAIN MENU</span><span>MD / 001</span></div>
         <nav aria-label="Main menu" class="game-menu">
           {items.map(([href, label, number], index) => <a href={href} class:list={['menu-item', { active: index === 0 }]}><span class="menu-number">{number}</span><span>{label}</span><span class="menu-indicator" aria-hidden="true">↗</span></a>)}
