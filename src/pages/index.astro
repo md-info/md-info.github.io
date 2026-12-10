@@ -3,27 +3,13 @@ import Layout from '../layouts/Layout.astro';
 ---
 <Layout home title="Michel Deosaran — Personal Lines Insurance" description="Entry-level personal lines insurance broker candidate in the Greater Toronto Area. RIBO Level 1 exam completed; client services and relationship management experience.">
   <div class="home-topline"><span><i class="status-light"></i> OPEN TO OPPORTUNITIES</span></div>
-  <aside id="incoming-call" class="incoming-call" aria-label="Incoming call from Michel" hidden>
-    <div class="call-label">INCOMING CONNECTION</div><div class="call-icon" aria-hidden="true">⌁</div>
-    <strong>MICHEL DEOSARAN</strong><span class="call-status">PERSONAL LINE / TORONTO</span>
-    <div class="call-actions"><button id="answer-call">ANSWER ↗</button><button id="decline-call">DECLINE</button></div>
-  </aside>
-  <aside id="active-call" class="active-call" aria-label="Active call with Michel" hidden>
-    <div class="call-label">MICHEL DEOSARAN <span>● LIVE</span></div>
-    <div class="caller-feed"><img src="/images/michel-post-call-portrait.png" alt="Michel Deosaran" width="1189" height="1323" /></div>
-    <button id="end-call" aria-label="End call with Michel">END CALL ×</button>
-    <div class="call-languages" role="group" aria-label="Call language"><button data-call-language="en" aria-label="English">EN</button><button data-call-language="fr" aria-label="Français">FR</button><button data-call-language="ja" aria-label="日本語">JA</button></div>
-  </aside>
-  <div class="welcome-copy"><h1 class="sr-only">Michel Deosaran — Personal Lines Insurance</h1><div class="intro-dialogue" aria-label="Conversation with Michel">
-    <p class="home-description dialogue-subtitle" id="call-subtitle"><span class="dialogue-speaker" hidden>Michel:</span> <span id="dialogue-line">I'm Michel Deosaran, an entry-level personal lines insurance broker candidate. I bring more than three years of client services experience, a strong interest in property risk, and a completed RIBO Level 1 exam.</span></p>
-    <span id="call-announcement" class="sr-only" aria-live="polite" aria-atomic="true"></span>
-    <div id="dialogue-choices" class="dialogue-choices" role="group" aria-label="Choose your reply" hidden>
-      <a href="/profile/" class="dialogue-choice dialogue-progress" id="dialogue-progress"><span aria-hidden="true">›</span> <span class="progress-text">All right. Let me look around.</span> <span class="dialogue-action" aria-hidden="true">↗</span></a>
-      <button class="dialogue-choice" data-reply="banter"><span aria-hidden="true">›</span> <span class="reply-text">What interests you about personal lines?</span></button>
-      <button class="dialogue-choice" data-reply="work"><span aria-hidden="true">›</span> <span class="reply-text">Tell me about your client service experience.</span></button>
-      <button class="dialogue-choice" data-reply="radio"><span aria-hidden="true">›</span> <span class="reply-text">How does property research connect?</span></button>
-    </div>
-  </div></div>
+  <section class="profile-hero" aria-labelledby="profile-name">
+    <img class="profile-portrait" src="/images/michel-profile.png" alt="Portrait of Michel Deosaran" width="936" height="1047" />
+    <p class="profile-greeting">Hello, I’m</p>
+    <h1 id="profile-name">Michel Deosaran</h1>
+    <p class="home-description">I’m an entry-level personal lines insurance broker candidate in Toronto. I bring more than three years of client services experience, a strong interest in property risk, and a completed RIBO Level 1 exam.</p>
+    <button type="button" class="download-cv-trigger" id="download-cv-open" aria-haspopup="dialog" aria-controls="download-cv-dialog"><span class="pdf-mark" aria-hidden="true">PDF</span> Download CV <span class="download-chevron" aria-hidden="true">⌄</span></button>
+  </section>
   <dialog id="download-cv-dialog" class="download-cv-dialog" aria-labelledby="download-cv-title">
     <div class="dialog-top"><span>RESUME DOWNLOADS</span><button id="download-cv-close" aria-label="Close resume downloads">×</button></div>
     <h2 id="download-cv-title">Choose a resume</h2>
@@ -37,9 +23,5 @@ import Layout from '../layouts/Layout.astro';
       <a href="/resumes/Michel_Deosaran_Account_Associate.pdf" download><span>Account Associate</span><b>PDF ↓</b></a>
     </nav>
   </dialog>
-  <div class="home-bottom"><div><span class="eyebrow">CAREER FOCUS</span><p>Personal Lines Insurance</p><small>RIBO Level 1 exam completed · B.Sc. in progress</small></div><button type="button" class="download-cv-trigger" id="download-cv-open" aria-haspopup="dialog" aria-controls="download-cv-dialog"><span aria-hidden="true">↓</span> DOWNLOAD CV</button></div>
   <noscript><p class="no-script">All portfolio pages are available through the main menu. JavaScript adds sound and interface settings.</p></noscript>
 </Layout>
-
-<script src="../scripts/intro-call.ts"></script>
-
