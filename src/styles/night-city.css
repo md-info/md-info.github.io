@@ -105,6 +105,18 @@
 .skip-link { position:fixed; top:-100px; left:30px; padding:10px 20px; background:var(--hud-yellow); color:#091522; z-index:100; }
 .skip-link:focus { top:20px; }
 .night-city :focus-visible { outline:2px solid var(--hud-cyan); outline-offset:4px; }
+.download-cv-trigger { display:inline-flex; align-items:center; gap:12px; margin:0 0 8px; padding:10px 16px; color:var(--hud-cyan); background:#07111be8; border:1px solid #63b6ebaa; border-left:3px solid var(--hud-red); font:500 16px/1.2 'IBM Plex Mono',monospace; letter-spacing:1px; cursor:pointer; }
+.download-cv-trigger span { color:var(--hud-red); font-size:20px; }
+.download-cv-trigger:hover,.download-cv-trigger:focus-visible { color:#071522; background:var(--hud-cyan); border-color:var(--hud-cyan); }
+.download-cv-dialog { width:min(650px,calc(100% - 32px)); max-height:min(82vh,760px); overflow:auto; padding:24px 28px; color:var(--hud-cyan); background:rgba(8,18,31,.97); border:1px solid #63b6eb88; box-shadow:0 24px 80px #000b; }
+.download-cv-dialog::backdrop { background:#030812cc; backdrop-filter:blur(5px); }
+.download-cv-dialog h2 { margin:20px 0 3px!important; color:var(--hud-cyan)!important; font:600 30px/1.15 'Manrope',sans-serif!important; }
+.download-cv-intro { margin:4px 0 16px; color:#c6d2df; font-size:15px; }
+.resume-download-list { display:flex; flex-direction:column; border-top:1px solid #35536d88; }
+.resume-download-list a { display:flex; justify-content:space-between; align-items:center; gap:16px; min-height:52px; padding:10px 4px; color:var(--hud-cyan); text-decoration:none; border-bottom:1px solid #35536d88; font-size:16px; }
+.resume-download-list a:hover,.resume-download-list a:focus-visible { background:#63b6eb18; color:#fff; }
+.resume-download-list b { flex:none; padding:5px 9px; border:1px solid #63b6eb88; color:#8fc8ef; font:500 12px 'IBM Plex Mono',monospace; }
+@media (max-width:700px) { .download-cv-dialog { padding:18px 16px; } .resume-download-list a { font-size:14px; } }
 .night-city dialog { width:min(680px,calc(100% - 40px)); margin:auto; padding:28px; color:var(--hud-cyan); background:#10141f; border:1px solid var(--hud-red); box-shadow:0 0 80px #0008; }
 .night-city dialog::backdrop { background:#05070bd9; backdrop-filter:blur(6px); }
 .dialog-top { display:flex; align-items:center; justify-content:space-between; font:12.6px 'IBM Plex Mono',monospace; letter-spacing:1px; color:var(--hud-red); border-bottom:1px solid #63b6eb40; padding-bottom:14px; }

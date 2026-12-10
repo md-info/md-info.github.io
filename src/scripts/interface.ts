@@ -3,6 +3,10 @@ document.addEventListener('astro:page-load',()=>{
 const lifecycle=new AbortController();
 document.addEventListener('astro:before-swap',()=>lifecycle.abort(),{once:true});
 const dialog = document.querySelector<HTMLDialogElement>('#settings-dialog')!;
+const resumeDialog = document.querySelector<HTMLDialogElement>('#download-cv-dialog');
+document.querySelector<HTMLButtonElement>('#download-cv-open')?.addEventListener('click',()=>resumeDialog?.showModal());
+document.querySelector<HTMLButtonElement>('#download-cv-close')?.addEventListener('click',()=>resumeDialog?.close());
+resumeDialog?.querySelectorAll<HTMLAnchorElement>('a[download]').forEach(link=>link.addEventListener('click',()=>resumeDialog.close()));
 const motion = document.querySelector<HTMLInputElement>('#motion-setting')!;
 const sound = document.querySelector<HTMLInputElement>('#sound-setting')!;
 const preference = window.matchMedia('(prefers-reduced-motion: reduce)');
